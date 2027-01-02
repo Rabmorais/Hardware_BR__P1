@@ -6,7 +6,7 @@
 |---|---|---|
 | 1. Contexto e fluxo atual | Qual é o problema e como funciona hoje? | pronta |
 | 2. Visão geral | Quais são as 6 atividades e o que eu acho de cada uma? | pronta |
-| 3. Análise | Por que usar ou não usar IA em 3 delas? | em andamento |
+| 3. Análise | Por que usar ou não usar IA em 3 delas? | pronta |
 | 4. Prompts e testes | A IA funciona mesmo? O que ela errou, e por quê? | em andamento |
 | 5. Riscos | O que pode dar errado e como evitar? | em andamento |
 | 6. Recomendação e piloto | O que a direção deve fazer com cada atividade? Vale testar em pequena escala? | em andamento |
@@ -52,3 +52,45 @@ A hipótese é que, para esse cenário, com ressalvas, a IA consegue resolver. P
 | Alternativa mais simples | Um menu com links, formulários e perguntas frequentes atende os pedidos comuns sem IA e deve vir primeiro. Ele não cobre bem textos livres, como e-mails e mensagens da opção "Outros". Nesses casos, a IA pode ajudar se o volume for alto. Como esse volume não é conhecido, ele deve ser medido antes de decidir. |
 | Revisão humana | Necessária quando houver mais de um assunto, mensagem vaga ou tema fora da lista. O atendimento revisa o assunto e encaminha, e o setor responsável cuida do conteúdo. Mensagens com prazo próximo devem ser identificadas por regras e passar à frente na fila. |
 | Recomendação inicial | Usar IA nos casos claros, com revisão humana nos ambíguos, se os testes confirmarem. |
+
+### 3.2 Atividade 3: encaminhar ao setor responsável
+
+Depois que o assunto é identificado, não é preciso usar IA para escolher o setor, porque uma tabela simples resolve. A IA classifica a mensagem com um assunto, como "pagamentos" ou "matrícula". Com base nesse resultado, uma tabela pronta indica o setor que deve recebê-la. Assim, o encaminhamento fica mais simples e mais barato.
+
+Se a mensagem for classificada de forma errada, ela pode chegar ao setor errado. Nesse caso, o setor que a recebeu registra o erro e a encaminha ao setor certo.
+
+Também deverá existir um protocolo para atualizar a tabela sempre que um setor mudar. Se ela não for atualizada e o destino não existir mais, o sistema deverá mostrar uma mensagem de erro para avisar o problema.
+
+| Ponto analisado | Resposta |
+|---|---|
+| Objetivo | Fazer a mensagem chegar ao setor responsável pelo assunto. |
+| Entrada | O assunto já identificado. A mensagem inteira não é necessária para escolher o setor. |
+| Resultado esperado | O setor responsável, que recebe a mensagem, o assunto e a ficha do estudante. Se houver pedido de revisão, a mensagem vai para o atendimento, que define o destino. |
+| Um LLM é adequado? | Não. A interpretação da mensagem acontece na classificação. Depois disso, cada assunto tem um setor definido, e uma tabela resolve de forma previsível e sem custo de modelo. |
+| Erros possíveis | A tabela repete o erro se o assunto vier errado e falha se estiver desatualizada. Os erros registrados servem para uma pessoa ajustar o prompt ou a tabela. |
+| Impacto dos erros | Atrasos podem causar perda de prazos, cobranças extras e desmotivação do estudante, além de retrabalho para a instituição. Um erro na tabela afeta todas as mensagens daquele assunto, mas é mais fácil de identificar e corrigir. |
+| Alternativa mais simples | A tabela já é simples. O estudante também pode escolher o assunto em um menu, e a tabela define o setor sem usar IA. Pedir que ele escolha o setor é pior, porque ele pode não saber qual é o responsável. |
+| Revisão humana | Não é necessária em cada encaminhamento, desde que os testes mostrem que funciona. Uma pessoa deve ser responsável por manter a tabela e acompanhar os erros registrados. |
+| Recomendação inicial | Usar solução não baseada em IA: uma tabela de assunto e setor. |
+
+### 3.3 Atividade 6: apoiar decisões sobre o estudante
+
+A IA não deve sugerir nota, bolsa ou punição, mesmo que o professor ou responsável confira depois. Classificar uma mensagem é dizer do que ela trata, para que alguém resolva. Decidir sobre a vida acadêmica de uma pessoa é diferente, e isso cabe a quem pode responder pela decisão.
+
+A IA pode seguir critérios à risca e desconsiderar questões sociais relevantes. Também pode tratar pior quem escreve com erros de português, o que nem sempre tem relação com a capacidade do estudante. Se ela errar uma nota, o estudante pode reprovar, atrasar o curso e ter mais custos. Se errar sobre uma bolsa, ele pode não conseguir continuar estudando. Uma punição injusta também pode prejudicar sua vida acadêmica.
+
+A conferência do professor não resolve tudo, porque ele pode aceitar a sugestão sem analisar o caso. Além disso, a IA não assume a responsabilidade pelo erro. Quem responde é a instituição e a pessoa que decidiu.
+
+Nesses casos, a IA pode ajudar apenas a identificar o assunto da mensagem, para que ela chegue à pessoa certa. Para os pedidos, um portal é mais adequado: o estudante consulta suas notas, envia documentos e contesta uma decisão, e uma pessoa analisa e responde.
+
+| Ponto analisado | Resposta |
+|---|---|
+| Objetivo | Responder a pedidos de revisão de nota, benefício financeiro ou medidas acadêmicas de forma justa. |
+| Entrada | A mensagem do estudante não basta. A decisão depende de documentos como a prova e os critérios de correção, os comprovantes do pedido de benefício ou o histórico e a defesa do estudante, além do regulamento. |
+| Resultado esperado | Uma decisão justificada, tomada pelo professor ou responsável. Conferir questões de múltipla escolha pode ser feito por um programa simples, que só informa a diferença. |
+| Um LLM é adequado? | Não. Decidir exige analisar provas, aplicar regras e assumir a responsabilidade pelo resultado, o que um LLM não pode fazer. |
+| Erros possíveis | Aplicar critérios de forma rígida, ignorar questões sociais relevantes ou inventar uma justificativa. Também pode tratar pior quem escreve com erros de português, mesmo quando isso não tem relação com o pedido. |
+| Impacto dos erros | Alto. Pode causar reprovação, atraso, mais custos, perda da bolsa ou punição injusta. A responsabilidade é da instituição e de quem decide. |
+| Alternativa mais simples | Um portal com formulários próprios para cada pedido, campo para justificativa, envio de documentos e prazos definidos. O pedido vai direto ao responsável, e o estudante pode contestar a decisão. |
+| Revisão humana | Aprovar uma sugestão da IA não é suficiente, porque o responsável pode aceitá-la sem conferir. A análise e a decisão devem ser feitas por uma pessoa, com justificativa registrada. |
+| Recomendação inicial | Não implementar nas condições atuais. |
